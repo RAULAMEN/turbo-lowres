@@ -1,0 +1,53 @@
+{
+	"geode": "6.2.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "boss.turbo-lowres",
+	"name": "Turbo LowRes",
+	"version": "v1.0.0",
+	"developer": "Boss",
+	"description": "Renders levels at lower resolution for more FPS, then upscales with FXAA and a touch of sharpening.",
+	"tags": ["performance"],
+	"settings": {
+		"enabled": {
+			"type": "bool",
+			"name": "Activado",
+			"description": "Interruptor general. Apagalo para comparar A/B.",
+			"default": true
+		},
+		"lowres": {
+			"type": "bool",
+			"name": "Calidad baja + filtro",
+			"description": "Dibuja el nivel a menor resolución (más FPS) y lo reescala con un filtro anti-bordes y un poco de nitidez. Solo actúa dentro de niveles.",
+			"default": true
+		},
+		"lowres-scale": {
+			"type": "float",
+			"name": "Escala de render",
+			"description": "0.5 = mitad de resolución por eje (4 veces menos píxeles). Más bajo = más FPS y más borroso. 1.0 = desactivado.",
+			"default": 0.6,
+			"min": 0.3,
+			"max": 1.0,
+			"control": { "slider": true, "input": true }
+		},
+		"lowres-aa": {
+			"type": "float",
+			"name": "Suavizado de bordes",
+			"description": "Fuerza del filtro FXAA sobre la imagen reescalada.",
+			"default": 0.85,
+			"min": 0.0,
+			"max": 1.0,
+			"control": { "slider": true, "input": true }
+		},
+		"lowres-sharp": {
+			"type": "float",
+			"name": "Nitidez",
+			"description": "Compensa parte del borroso del reescalado. 0 lo apaga (y ahorra lecturas de textura).",
+			"default": 0.25,
+			"min": 0.0,
+			"max": 0.6,
+			"control": { "slider": true, "input": true }
+		}
+	}
+}
